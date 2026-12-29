@@ -1,0 +1,48 @@
+# Общие настройки. Личные правки кладите в config.local.toml: он перекрывает этот файл
+# и не попадает в git. Ключи API здесь не хранятся, только имена переменных окружения.
+
+source_lang = "English"
+target_lang = "Russian"
+provider = "local"
+
+[translate]
+batch_size = 20        # строк в одном запросе
+batch_chars = 3000     # и не больше стольких символов исходного текста
+context_lines = 5      # сколько предыдущих реплик показывать модели
+retries = 2            # повторы для строк, не прошедших проверку
+temperature = 0.2
+
+[stats]
+# с чем сравнивать стоимость: имена моделей с openrouter.ai/models, первая показывается после translate
+compare = [
+    "deepseek/deepseek-v4.1-flash",
+    "anthropic/claude-haiku-5.5",
+    "google/gemini-3.5-flash-lite",
+    "anthropic/claude-sonnet-5.6",
+]
+
+# Любой OpenAI-совместимый API. model = "auto" берёт первую модель из /models.
+[providers.local]
+base_url = "http://localhost:8085/v1"
+model = "auto"
+workers = 1            # сервер запущен с одним слотом
+max_tokens = 6000
+timeout = 600
+# уходит в тело запроса как есть; здесь отключает thinking у Qwen в llama.cpp
+extra_body = { chat_template_kwargs = { enable_thinking = false } }
+
+[providers.openrouter]
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+model = ""             # укажите здесь или через --model
+workers = 4
+max_tokens = 8000
+timeout = 180
+
+[providers.zen]
+base_url = "https://opencode.ai/zen/v1"
+api_key_env = "OPENCODE_API_KEY"
+model = ""             # только модели, доступные через /chat/completions
+workers = 4
+max_tokens = 8000
+timeout = 180

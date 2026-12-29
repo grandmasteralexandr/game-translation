@@ -1,0 +1,10 @@
+.idea/
+__pycache__/
+*.pyc
+.venv/
+# тексты игр, бэкапы и базы переводов: чужой контент, в git не кладём
+/projects/
+# сторонние утилиты (Ren'Py SDK, unrpyc и т.п.)
+/tools/
+.env
+config.local.toml
